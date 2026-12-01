@@ -19,4 +19,3 @@ def train_binary_classifier(target_digit=5):
 if __name__ == "__main__":
     model = train_binary_classifier(target_digit=5)
     print("Binary SGD model trained successfully.")
-    
