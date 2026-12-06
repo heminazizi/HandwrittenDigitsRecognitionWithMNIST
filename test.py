@@ -1,9 +1,11 @@
+import random
+
 import matplotlib.pyplot as plt
 from load_data import load_mnist_data
 from train import train_binary_classifier
 
 
-def test_single_sample(sample_index=0, target_digit=5, use_test_set=True):
+def test_single_sample(sample_index=0, target_digit=5):
     # Load dataset splits
     _, _, X_test, y_test = load_mnist_data()
 
@@ -15,7 +17,7 @@ def test_single_sample(sample_index=0, target_digit=5, use_test_set=True):
     actual_digit = y_test[sample_index]
     actual_binary = actual_digit == target_digit
 
-    # Predict binary label (requires 2D input)
+    # Predict binary label
     predicted_binary = clf.predict([image])[0]
     is_correct = predicted_binary == actual_binary
 
@@ -33,4 +35,12 @@ def test_single_sample(sample_index=0, target_digit=5, use_test_set=True):
 
 
 if __name__ == "__main__":
-    test_single_sample(sample_index=0, target_digit=5)
+
+    target_digit = random.randint(0, 9)
+
+    sample_index = random.randint(0, 9999)
+
+    test_single_sample(
+        sample_index=sample_index,
+        target_digit=target_digit
+    )

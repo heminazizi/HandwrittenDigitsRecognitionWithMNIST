@@ -21,5 +21,3 @@ def load_mnist_data():
 if __name__ == "__main__":
     X_train, y_train, X_test, y_test = load_mnist_data()
     print("Data loaded successfully.")
-    print("X_train shape:", X_train.shape)
-    print("X_test shape :", X_test.shape)
